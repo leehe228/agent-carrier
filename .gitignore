@@ -1,0 +1,21 @@
+# Local workspaces and databases
+.carrier/
+*.sqlite*
+*.db
+*.db-*
+*.log
+*.har
+*.pem
+*.key
+.env
+.env.*
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+node_modules/
+test-results/
+playwright-report/
+.DS_Store

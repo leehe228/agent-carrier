@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>가상 재고 시험 · Agent Carrier</title>
+<style>
+*{box-sizing:border-box}body{font:16px/1.65 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;color:#183c33;background:#f3f7f5;margin:0;padding:6% 4%;word-break:keep-all}main{background:white;max-width:560px;margin:auto;padding:clamp(20px,6vw,42px);border:1px solid #d9e1dc;border-radius:22px}h1{font-size:26px;letter-spacing:-1px;margin:.4em 0}small{font-size:13px;color:#526a60}strong{display:block;padding:16px;background:#eaf4ee;border-radius:13px}button{cursor:pointer;border:none;background:#1e584a;color:white;font:inherit;font-weight:600;border-radius:12px;width:100%;padding:13px;margin:20px 0}p{margin:14px 0}footer{margin-top:12px}
+</style></head>
+<body><main>
+<small>Agent Carrier · 일회성 모의 시험</small>
+{% macro act(action,title) %}<form method="post"><input type="hidden" name="csrf" value="{{csrf}}"><button name="action" value="{{action}}">{{title}}</button></form>{% endmacro %}
+{% if not item and sender %}
+<h1>검정 운동화 275 재고 확인</h1>
+<p>{{'이 시험에 참여한 상대 비서에게' if pair else '이 페이지의 자동 응답기에'}} 가상 재고 요청 한 건을 보냅니다. 실제 업체에는 전달되지 않습니다.</p>
+{{act('create','테스트 요청 보내기')}}
+{% elif not item %}
+<h1>가상 요청 대기 중</h1><p>아직 등록된 요청이 없습니다.</p>
+{% else %}
+<h1>작업 #{{item.id}} · 검정 운동화 275 재고 확인</h1>
+{% if item.state=='resolved' %}
+<strong>사용자가 직접 해결했습니다.</strong>
+{% if item.acked %}<p>종료 확인이 기록됐습니다.</p>{% elif not sender %}{{act('ack','종료 확인')}}{% endif %}
+{% elif item.state=='pending' and not sender %}
+<form method="post"><input type="hidden" name="csrf" value="{{csrf}}">
+<label>가상 재고 응답 <select required name="answer"><option value="">선택하세요</option><option>품절</option><option>재고 있음</option></select></label>
+<button name="action" value="reply">답변 제출</button></form>
+{% elif item.state=='pending' %}
+<p>상대 비서의 답변 대기 중</p>
+{{act('resolve','직접 해결')}}
+{% elif not sender %}
+<p>답변을 제출했습니다.</p>
+{% else %}
+<strong>{{item.answer}}</strong>
+{% if item.acked %}<p>결과 확인이 기록됐습니다.</p>
+{% else %}<p>아래 버튼은 이 시험 결과를 읽었다는 기록만 남깁니다.</p>
+{{act('ack','결과 확인')}}{% endif %}
+{% endif %}
+{% endif %}
+<footer><small>로그인, 계정 연결, 공유 메모리 접근, 세션 쿠키, 결제 없음. 시험 데이터는 종료 시 폐기됩니다.</small></footer>
+</main></body></html>

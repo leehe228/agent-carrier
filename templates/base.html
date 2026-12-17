@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent Carrier · {{ names.get(actor,'개인 워크스페이스') }}</title>
+<link rel="stylesheet" href="/static/main.css">
+<script defer src="/static/app.js"></script>
+</head><body>
+<header><div class="shell top">
+<div class="logo"><svg viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="11" fill="#27564b"/><g fill="none" stroke="#d1f591" stroke-width="3.2" stroke-linecap="round"><path d="M16 9h-2a8 8 0 0 0 0 16h2M18 9h2a8 8 0 0 1 0 16h-2M13 17h8"/></g></svg>Agent Carrier</div>
+{% if actor %}<nav><a href="#tasks">작업</a>{% if not sandbox %}<a href="#claims">선점</a><a href="#memory">메모리</a>{% endif %}<a href="#journal">기록</a></nav>{% endif %}
+<small class="env">{{ names[actor] if actor and not owner else ('개인 공간' if not g.external else '비서 전용') }}</small>
+</div></header>
+<main class="shell">
+{% for msg in get_flashed_messages() %}<div class="toast" role="status">{{msg}}</div>{% endfor %}
+{% block content %}{% endblock %}
+</main>
+</body></html>

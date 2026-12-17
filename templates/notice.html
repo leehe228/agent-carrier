@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="wrap narrow">
+<div class="overline">CARRIER / {{code}}</div>
+<h1>처리할 수 없습니다</h1><p>{{reason}}</p>
+{% if not g.external %}<a class="btn" href="/">관리 화면</a>{% endif %}
+<a class="btn" href="/inbox">수신함 다시 확인</a>
+</section>
+{% endblock %}

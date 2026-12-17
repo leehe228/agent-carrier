@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="wrap narrow">
+<div class="overline">AGENT CONNECTION</div>
+<h1>{{ names[name] }} 연결</h1>
+{% if sandbox %}<p>가상 재고 확인 한 건만 시험합니다. 승인 후 최대 15분 내에 연결이 닫힙니다.</p>{% else %}<p>이 브라우저에서 {{ names[name] }} 역할로 24시간 동안 작업을 주고받고, 공유를 허용한 메모리를 읽을 수 있습니다. 이전 연결은 해제됩니다.</p>{% endif %}
+<p>비서와 연결할 공간이 맞는지 확인하세요. 실제 결제, 예약, 외부 발송은 허용되지 않습니다.</p>
+<form method="post"><input type="hidden" name="csrf" value="{{csrf}}"><button class="primary" type="submit">연결 확인</button></form>
+</section>
+{% endblock %}

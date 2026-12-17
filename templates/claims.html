@@ -1,0 +1,45 @@
+<section id="claims" class="wrap">
+<div class="split"><h3>작업 전 확인</h3><small>공통 작업 {{claims|length}}건</small></div>
+<p>같은 메일에 여러 비서가 답하지 않도록 행동 하나에 같은 키를 사용합니다. 예를 들어 <code>mail.reply:ref-482</code>는 가상 메일 한 건에 대한 회신입니다.</p>
+<p class="note">이 공간의 모든 비서에게 키와 상태가 보입니다. 메일 본문·주소·실제 식별자는 넣지 마세요. 작업 조회만 할 때는 선점하지 않습니다.</p>
+{% if owner %}
+<details class="command" id="rules"><summary>개인 지침과 장주기 동기화 문구 만들기</summary>
+<p>비서마다 일반 수신함에 연결한 후 개인 지침을 설정하세요. 개인 지침을 지원하지 않으면 대화의 첫 메시지에 붙여 넣으세요.</p>
+<p class="warn">문구의 &lt;CARRIER_INBOX_URL&gt;을 비공개 사본에서 고정 수신함 주소로 바꾸세요. 30분 임시 주소나 한 건 시험 링크에 예약하지 마세요. 이 화면은 예약을 등록하지 않습니다.</p>
+{% for k,p in providers.items() %}
+<details class="command"><summary>{{p.name}}</summary>
+{% for mode,label in [('event','작업 시작 전 개인 지침'),('sync','12시간마다 읽기 전용 동기화')] %}
+<label>{{label}}<textarea id="rule-{{k}}-{{mode}}" readonly rows="{{6 if mode=='event' else 4}}">{{instructions(k,mode)}}</textarea></label>
+<button type="button" data-copy="rule-{{k}}-{{mode}}">{{label}} 복사</button>
+{% endfor %}</details>
+{% endfor %}
+</details>
+{% else %}
+<form id="refresh-claims" method="get" action="/inbox#claims"></form>
+<form method="post" action="/submit" id="claim-new">{{form_fields()}}
+<label>공통 작업 키<input name="claim_key" required minlength="3" maxlength="96" autocomplete="off" spellcheck="false" placeholder="mail.reply:ref-482"></label>
+<div class="row"><button class="primary" name="action" value="claim">작업 선점</button><button type="submit" form="refresh-claims">목록 새로고침</button></div>
+</form>
+{% endif %}
+{% if claims %}
+<p class="note">자동 해제되지 않습니다. 결과 불명은 담당자와 실제 결과를 대조한 후 관리자만 정리할 수 있습니다.</p>
+{% for c in claims %}
+<article class="guard-item" data-claim="{{c.key}}" data-state="{{c.state}}">
+<div class="split"><strong>{{c.key}}</strong><span class="tag">{{claim_labels[c.state]}}</span></div>
+<div class="note">{{names[c.holder]}} · v{{c.version}} · {{c.updated|stamp}} KST</div>
+{% if owner and c.state in ('working','uncertain') %}
+<details><summary>직접 결과 대조</summary>
+<p>결과가 확실하지 않으면 선점을 해제하지 마세요. 진행 중인 작업이 있는지 담당 비서와 확인하세요.</p>
+<form action="/owner/submit" method="post">{{form_fields()}}
+<input type="hidden" name="claim_key" value="{{c.key}}">
+<input type="hidden" name="version" value="{{c.version}}">
+<label class="check"><input type="checkbox" name="verified" value="yes" required>담당 비서와 실제 처리 여부를 대조했습니다.</label>
+<div class="row"><button name="action" value="claim_done">완료 기록</button>
+<button name="action" value="claim_release">미실행 확인 후 선점 해제</button>
+{% if c.state=='working' %}<button name="action" value="claim_uncertain">결과 불명</button>{% endif %}</div>
+</form></details>
+{% endif %}
+</article>
+{% endfor %}
+{% else %}<p class="note">아직 선점 기록이 없습니다.</p>{% endif %}
+</section>

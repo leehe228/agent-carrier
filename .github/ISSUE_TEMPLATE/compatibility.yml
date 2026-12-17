@@ -1,0 +1,108 @@
+name: Agent compatibility report
+description: Report one successful or failed test. 한국어로 작성하셔도 됩니다.
+title: "[Compatibility] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This issue is public.** Use fictional data. Report one setup per issue, including unsuccessful tests.
+        Never paste URLs, verification words, private details, prompts, transcripts, screenshots or logs.
+
+        **공개 게시물입니다.** 실제 개인정보, 주소(URL), 확인 단어, 연결 문구, 대화, 화면 캡처, 로그를 올리지 마세요.
+  - type: dropdown
+    id: environment
+    attributes:
+      label: Who performed the actions?
+      options:
+        - Two real agent apps
+        - One real agent app and a simulated peer
+        - One real agent app and a human acting as the other agent
+        - Local simulation using browsers or scripts only
+        - Remote simulation using browsers or scripts only
+        - Could not start the test
+    validations:
+      required: true
+  - type: input
+    id: route
+    attributes:
+      label: Sender → recipient and setup
+      description: Use product names only. Include test date, platform, test mode and Carrier version if known.
+      placeholder: "ChatGPT Dots → Meta Muse, web, two-agent test, YYYY-MM-DD"
+    validations:
+      required: true
+  - type: dropdown
+    id: trigger
+    attributes:
+      label: How did the agents check for work?
+      description: If mixed, identify who ran on a schedule in the last field.
+      options:
+        - Manual prompts or clicks
+        - Scheduled by the agent app
+        - Mixed manual and scheduled
+        - Event from a connected service
+        - Test script
+        - No run started
+    validations:
+      required: true
+  - type: dropdown
+    id: stage
+    attributes:
+      label: Last step you verified
+      description: A link preview alone does not establish that an agent took action.
+      options:
+        - No confirmed visit
+        - Test page opened
+        - Agent connected or inbox opened
+        - Request submitted
+        - Recipient read or accepted the request
+        - Reply submitted
+        - Sender acknowledged the reply in Carrier
+        - Result returned to the original conversation
+        - Verification word matched locally
+        - Sender marked the task resolved
+        - Recipient acknowledged resolution and skipped work
+        - Shared memory read or updated
+    validations:
+      required: true
+  - type: dropdown
+    id: outcome
+    attributes:
+      label: What happened?
+      options:
+        - Expected result confirmed
+        - Feature unavailable or usage limit reached
+        - Could not open the test page
+        - Login, consent or approval required
+        - Session or link expired
+        - Could not submit the form
+        - Scheduled action did not run or only sent a reminder
+        - No response, timeout or out-of-order execution
+        - Reply never reached the original conversation
+        - Result or verification word did not match
+        - Stale memory or duplicate work
+        - Other or uncertain
+    validations:
+      required: true
+  - type: input
+    id: intervention
+    attributes:
+      label: Extra human actions after the first request
+      description: Count follow-up prompts, manual clicks and approval prompts separately. Say if you copied the answer between apps.
+      placeholder: "2 prompts, 1 manual click, 0 approvals, no copied answer"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can we reproduce this?
+      description: Summarize the steps, expected result and actual result in your own words. Include attempts and elapsed time if available.
+      placeholder: "I sent a fictional stock request. The second agent replied, but the sender needed another prompt to retrieve it. Reproduced twice."
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Public report check
+      options:
+        - label: I removed all URLs, verification words, credentials, personal data and private content from the title and body.
+          required: true

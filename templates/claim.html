@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="narrow" id="claim-result" data-state="{{item.state}}" data-acquired="{{'yes' if item.acquired else 'no'}}">
+<a href="/inbox#claims">← {{names[role]}} 수신함</a>
+<div class="wrap">
+<h2>{{item.key}}</h2>
+<p>{{names[item.holder]}} · {{labels[item.state]}} · v{{item.version}}</p>
+<p class="{{'bridge' if item.receipt or item.state=='done' else 'warn'}}" role="status">{{message}}</p>
+{% if item.receipt %}
+<p>이 화면은 이번 실행에만 유효합니다. 닫거나 다른 실행에 전달하지 마세요. 요청이 여전히 유효한지 확인하고 가상 데이터로만 시험하세요.</p>
+<form action="/submit" method="post">
+<input type="hidden" name="csrf" value="{{csrf}}">
+<input type="hidden" name="claim_key" value="{{item.key}}">
+<input type="hidden" name="version" value="{{item.version}}">
+<input type="hidden" name="receipt" value="{{item.receipt}}">
+<div class="row">
+{% if item.checked %}<button class="primary" name="action" value="claim_done">완료 기록</button>{% else %}
+<button class="primary" name="action" value="claim_check">상태 확인</button>{% endif %}
+<button name="action" value="claim_uncertain">결과 불명</button>
+<button name="action" value="claim_release">선점 해제</button></div>
+</form>
+<p class="note">실행한 사실이 확인된 경우에만 완료로 기록하세요. 결과가 모호하면 결과 불명으로 남기고, 실행되지 않았다고 확신할 때만 선점을 해제하세요.</p>
+{% elif item.state=='uncertain' %}<p>관리자가 대조할 때까지 재실행하지 마세요.</p>{% endif %}
+</div></section>
+{% endblock %}
